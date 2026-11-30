@@ -1,0 +1,36 @@
+# Builds the Mac app on GitHub's Mac computers (no Mac needed).
+# On GitHub: Actions tab -> "Build Mac app" -> Run workflow. When it finishes (about 15 min),
+# download "ViralCut-mac-apple-silicon" and "ViralCut-mac-intel" at the bottom of the run page.
+name: Build Mac app
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: apple-silicon
+          - runner: macos-15-intel
+            arch: intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build ViralCut.app
+        run: bash build_mac.command
+        env:
+          VIRALCUT_PY: python
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ViralCut-mac-${{ matrix.arch }}
+          path: dist-mac/*.dmg
+          compression-level: 0

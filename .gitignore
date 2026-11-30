@@ -1,0 +1,17 @@
+.venv/
+.venv-mac/
+build/
+build-mac/
+dist/
+dist-mac/
+ffmpeg/
+ffmpeg-mac/
+__pycache__/
+*.spec
+build_log.txt
+*.log
+*.part
+ViralCut/
+ViralCut_src/
+ViralCut_src.zip
+test_stream.mp4
